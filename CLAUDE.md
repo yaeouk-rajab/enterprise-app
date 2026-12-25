@@ -64,3 +64,11 @@ canonical, most complete example to copy the shape of.
 Java code and then separately check it — after editing any `.java` file, just run
 `mvn spotless:apply` once before running tests; it's idempotent and faster than manual formatting
 plus a separate check-fail-reformat loop.
+
+## npm `overrides` in `frontend/package.json`
+
+They pin patched releases of transitive build and test tooling. Drop each one once
+Angular's own dependency ranges include a patched version. `beasties` is overridden
+rather than `domutils`: forcing `domutils` 4 under the old `beasties` breaks
+`ng build`. Do not override `tar` to 8: `pacote` (used by `ng add` and `ng update`)
+fails with `this.dest.on is not a function`, while lint, test and build still pass.
