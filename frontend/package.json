@@ -48,5 +48,12 @@
     "karma-jasmine-html-reporter": "~2.3.0",
     "typescript": "~5.9.2",
     "typescript-eslint": "8.72.0"
+  },
+  "overrides": {
+    "vite": "7.3.8",
+    "semver@^7.0.0": "^7.8.6",
+    "glob@>=9.0.0": "^14.0.9",
+    "minimatch@>=7.0.0": "^11.0.23",
+    "beasties": "^0.5.7"
   }
 }
