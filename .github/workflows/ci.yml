@@ -124,6 +124,7 @@ jobs:
         with:
           context: backend
           push: false
+          load: true
           tags: procureflow-backend:ci
 
       - name: Build frontend image
@@ -131,4 +132,8 @@ jobs:
         with:
           context: frontend
           push: false
+          load: true
           tags: procureflow-frontend:ci
+
+      - name: Smoke-test the images together
+        run: .github/scripts/smoke-test.sh procureflow-backend:ci procureflow-frontend:ci

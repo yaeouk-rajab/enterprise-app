@@ -84,6 +84,31 @@ cd backend && mvn spring-boot:run
 cd frontend && npm start
 ```
 
+## Releasing
+
+After CI has passed for a commit on `main`, push a tag `vX.Y.Z` (or
+`vX.Y.Z-rc.1`) on it. The release builds both images, smoke tests them together
+(`.github/scripts/smoke-test.sh` starts PostgreSQL, registers and logs in
+through the frontend's proxy), publishes those same images to
+`ghcr.io/<owner>/<repository>-backend` and `-frontend`, and creates a GitHub
+Release with their digests, SBOMs and build provenance. An existing version is
+never overwritten. The smoke test starts no Keycloak, so it does not cover
+single sign-on.
+
+The database migrations create the demo accounts listed above, with their public
+password, in every environment. Do not expose a deployment of these images to
+the internet without removing those accounts or changing their passwords.
+
+The steps are in a shared workflow,
+[release-workflows](https://github.com/yaeouk-rajab/release-workflows), pinned
+to a commit in `.github/workflows/release.yml`. It signs the images, so verify
+with it as the signer:
+
+```bash
+gh attestation verify oci://ghcr.io/<owner>/<repository>-backend@<digest> \
+  --repo <owner>/<repository> --signer-repo yaeouk-rajab/release-workflows
+```
+
 ## Testing
 
 ```bash
