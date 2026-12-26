@@ -27,7 +27,7 @@
         <spotless.version>3.10.4</spotless.version>
         <testcontainers-keycloak.version>4.4.0</testcontainers-keycloak.version>
         <grpc.version>1.85.1</grpc.version>
-        <protobuf.version>4.36.2</protobuf.version>
+        <protobuf.version>4.37.1</protobuf.version>
         <protobuf-plugin.version>0.6.1</protobuf-plugin.version>
         <bucket4j.version>8.21.0</bucket4j.version>
         <!-- Overrides of Spring Boot-managed versions, to pick up newer patch releases that close
