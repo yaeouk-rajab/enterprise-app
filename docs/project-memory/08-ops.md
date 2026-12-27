@@ -29,7 +29,9 @@ cd frontend && npm start            # ng serve, proxies /api to localhost:8080 v
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | backend | Yes (Compose supplies dev defaults) | |
 | `JWT_ACCESS_TTL_MINUTES` | backend | No (default 30) | |
 | `CORS_ALLOWED_ORIGINS` | backend | No (default `http://localhost:4200`) | Only matters for direct `ng serve` calls, see ADR-0003 |
-| `SPRING_PROFILES_ACTIVE` | backend | No (default `dev`) | Set to `prod` for production-style logging/behavior |
+| `BOOTSTRAP_ADMIN_PASSWORD` | backend | No | First administrator's password when demo accounts are off |
+| `DEMO_ACCOUNTS_ENABLED` | backend | No (default `false`; `true` in `dev`) | Keep the seeded accounts and their public password |
+| `SPRING_PROFILES_ACTIVE` | backend | No (default `dev`; `prod` in the Docker image) | Set to `prod` for production-style logging/behavior |
 | `OIDC_CLIENT_SECRET` | backend | No (default `procureflow-dev-secret`) | Dev-only, matches `keycloak/procureflow-realm.json` — see `06-security.md` |
 | `OIDC_AUTHORIZATION_URI` | backend | No (default `http://localhost:8180/...`) | Must be reachable by the **browser** — see `adr/0008-oidc-sso-identity-linking.md` |
 | `OIDC_TOKEN_URI`, `OIDC_JWKS_URI`, `OIDC_USERINFO_URI` | backend | No (default `http://localhost:8180/...`) | Must be reachable by the **backend**; docker-compose overrides these to the `keycloak` service name |

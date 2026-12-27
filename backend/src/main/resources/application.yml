@@ -71,6 +71,10 @@ springdoc:
     path: /v3/api-docs
 
 app:
+  demo-accounts:
+    # The seeded accounts share a public password, so only the dev profile keeps them.
+    enabled: ${DEMO_ACCOUNTS_ENABLED:false}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
   security:
     jwt:
       secret: ${JWT_SECRET:}

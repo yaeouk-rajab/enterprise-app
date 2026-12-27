@@ -53,7 +53,8 @@ docker compose up --build
 - Backend API + Swagger UI: http://localhost:8080/swagger-ui.html
 
 ### Demo accounts
-All seeded accounts share the password `Password123!` (throwaway, documented on the login
+These work only with the `dev` profile, which `docker compose` and
+`mvn spring-boot:run` use. All seeded accounts share the password `Password123!` (throwaway, documented on the login
 screen itself — see `docs/project-memory/06-security.md`):
 
 | Email | Role |
@@ -95,9 +96,10 @@ Release with their digests, SBOMs and build provenance. An existing version is
 never overwritten. The smoke test starts no Keycloak, so it does not cover
 single sign-on.
 
-The database migrations create the demo accounts listed above, with their public
-password, in every environment. Do not expose a deployment of these images to
-the internet without removing those accounts or changing their passwords.
+The images run with the `prod` profile, which deactivates the demo accounts at
+startup unless their password has been changed. Set `BOOTSTRAP_ADMIN_PASSWORD`
+(at least 12 characters) to give `admin@procureflow.test` your own password and
+keep it as the first administrator.
 
 The steps are in a shared workflow,
 [release-workflows](https://github.com/yaeouk-rajab/release-workflows), pinned

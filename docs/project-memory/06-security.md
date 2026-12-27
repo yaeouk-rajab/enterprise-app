@@ -64,6 +64,9 @@
   (`Password123!`), documented in the login screen itself and in `README.md`. These are
   **not real credentials for anything** — the repository, its seed data, and its JWT signing
   secret in the `dev` Spring profile are all meant to be cloned and run locally by anyone.
+- Outside the `dev` profile, `DemoAccountsGuard` deactivates any seeded account that still has
+  that password when the application starts. `BOOTSTRAP_ADMIN_PASSWORD` gives the seeded admin a
+  private password instead. The Docker image defaults to the `prod` profile.
 
 ## Rate limiting
 `POST /api/v1/auth/login`, every other REST endpoint, and the gRPC listener are all now rate

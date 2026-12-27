@@ -25,6 +25,9 @@ EXPOSE 8080
 # docs/project-memory/adr/0009-grpc-purchase-order-api.md.
 EXPOSE 9090
 
+# Without this the application starts with its dev profile: demo accounts and a
+# built-in JWT secret. docker-compose.yml selects dev explicitly.
+ENV SPRING_PROFILES_ACTIVE=prod
 ENV JAVA_OPTS=""
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
 

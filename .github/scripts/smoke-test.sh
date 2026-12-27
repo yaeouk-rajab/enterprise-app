@@ -16,6 +16,7 @@ network=procureflow-smoke
 url=http://localhost:8081
 email=smoke@example.com
 password=smoke-test-password-not-for-production
+admin_password="$(head -c 24 /dev/urandom | base64)" # throwaway too
 jwt_key="$(head -c 48 /dev/urandom | base64)" # throwaway, new on every run
 
 cleanup() {
@@ -51,10 +52,11 @@ docker run -d --name procureflow-smoke-db --network "$network" --network-alias p
 wait_for docker exec procureflow-smoke-db pg_isready -q -h 127.0.0.1 -U procureflow ||
   fail "PostgreSQL never became ready"
 
-# The prod profile has no built-in JWT secret. No identity provider is started:
+# The image's default profile is prod, which has no built-in JWT secret and
+# closes the demo accounts. No identity provider is started:
 # password login does not need one. The backend applies its migrations itself.
 docker run -d --name procureflow-smoke-backend --network "$network" --network-alias backend \
-  -e SPRING_PROFILES_ACTIVE=prod \
+  -e "BOOTSTRAP_ADMIN_PASSWORD=$admin_password" \
   -e DB_URL=jdbc:postgresql://postgres:5432/procureflow \
   -e DB_USERNAME=procureflow \
   -e DB_PASSWORD=procureflow \
@@ -88,6 +90,19 @@ me="$(curl -fsS -H "Authorization: Bearer $token" "$url/api/v1/users/me")"
 [ "$(jq -r .email <<<"$me")" = "$email" ] || fail "the token did not identify the user"
 code="$(curl -sS -o /dev/null -w '%{http_code}' "$url/api/v1/users/me")"
 [[ "$code" = 40[13] ]] || fail "a request without a token got $code"
+
+login_code() {
+  local response
+  response="$(post /api/v1/auth/login "{\"email\":\"$1\",\"password\":\"$2\"}")"
+  echo "${response##*$'\n'}"
+}
+for account in admin manager; do
+  code="$(login_code "$account@procureflow.test" 'Password123!')"
+  [ "$code" = 401 ] || fail "the demo $account account answered $code to the public password"
+done
+code="$(login_code admin@procureflow.test "$admin_password")"
+[ "$code" = 200 ] || fail "the bootstrap admin password got $code"
+echo "demo accounts are closed and the bootstrap admin can sign in"
 
 # A route only the Angular app knows must serve its index page.
 page="$(curl -fsS "$url/login-page-served-by-the-app")"
